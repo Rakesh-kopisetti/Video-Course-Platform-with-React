@@ -1,0 +1,20 @@
+{
+  "id": 2,
+  "title": "Advanced CSS Techniques",
+  "description": "Master advanced CSS concepts like Flexbox, Grid, and animations.",
+  "instructor": "John Smith",
+  "lessons": [
+    {
+      "id": 201,
+      "title": "Flexbox Mastery",
+      "duration": "15:20",
+      "video_url": "/videos/css_lesson_1.mp4"
+    },
+    {
+      "id": 202,
+      "title": "CSS Grid Layout",
+      "duration": "18:00",
+      "video_url": "/videos/css_lesson_2.mp4"
+    }
+  ]
+}

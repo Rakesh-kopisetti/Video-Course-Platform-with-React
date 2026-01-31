@@ -1,0 +1,422 @@
+.video-player-page {
+  min-height: 100vh;
+  background: var(--background);
+  padding: 32px 24px;
+}
+
+.player-header {
+  max-width: 1600px;
+  margin: 0 auto 24px;
+}
+
+.back-link {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  color: white;
+  text-decoration: none;
+  font-weight: 700;
+  transition: var(--transition);
+  font-size: 0.95rem;
+  padding: 10px 20px;
+  background: linear-gradient(135deg, #5668ff 0%, #8366ff 100%);
+  border-radius: 24px;
+  box-shadow: 0 4px 15px rgba(86, 104, 255, 0.3);
+  letter-spacing: 0.3px;
+}
+
+.back-link::before {
+  content: '←';
+  font-weight: bold;
+  margin-right: 4px;
+}
+
+.back-link:hover {
+  background: linear-gradient(135deg, #3d48cc 0%, #6b4fd6 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(86, 104, 255, 0.4);
+}
+
+.player-content {
+  display: grid;
+  grid-template-columns: 1fr 380px;
+  gap: 24px;
+  max-width: 1600px;
+  margin: 0 auto;
+}
+
+.main-player {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  transition: var(--transition);
+}
+
+.video-player-container {
+  width: 100%;
+  background: #000;
+  position: relative;
+  padding-bottom: 56.25%;
+  height: 0;
+  overflow: hidden;
+}
+
+.video-player-container video {
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 100%;
+  height: 100%;
+}
+
+.video-info {
+  padding: 32px;
+  border-bottom: 1px solid #e5e7eb;
+  background: white;
+}
+
+.video-info h1 {
+  margin: 0 0 16px 0;
+  font-size: 1.875rem;
+  font-weight: 800;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.video-info p {
+  margin: 6px 0;
+  color: var(--text-secondary);
+  font-size: 0.95rem;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.video-info p::before {
+  content: '📚';
+}
+
+.lesson-sidebar {
+  background: white;
+  border-radius: var(--radius-lg);
+  overflow: hidden;
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+  display: flex;
+  flex-direction: column;
+  max-height: 800px;
+  transition: var(--transition);
+}
+
+.lesson-sidebar-title {
+  padding: 24px;
+  border-bottom: 2px solid #f3f4f6;
+  font-weight: 700;
+  color: var(--text-primary);
+  background: white;
+  font-size: 1.125rem;
+  letter-spacing: -0.3px;
+}
+
+.lesson-sidebar-list {
+  overflow-y: auto;
+  flex: 1;
+}
+
+.lesson-sidebar-item {
+  padding: 14px 18px;
+  border-bottom: 1px solid var(--border-color);
+  cursor: pointer;
+  transition: var(--transition);
+  color: var(--text-secondary);
+  font-weight: 500;
+  font-size: 0.95rem;
+  display: block;
+  text-decoration: none;
+  position: relative;
+  overflow: hidden;
+}
+
+.lesson-sidebar-item::before {
+  content: '▶';
+  margin-right: 8px;
+  opacity: 0;
+  transition: opacity 0.3s ease;
+}
+
+.lesson-sidebar-item:hover {
+  background: linear-gradient(135deg, #f0f4ff 0%, #f5f7ff 100%);
+  color: #5668ff;
+  padding-left: 22px;
+  border-left: 3px solid #5668ff;
+  font-weight: 600;
+  box-shadow: inset 2px 0 8px rgba(86, 104, 255, 0.1);
+}
+
+.lesson-sidebar-item:hover::before {
+  opacity: 1;
+}
+
+.lesson-sidebar-item.active {
+  background: linear-gradient(135deg, #dbeafe 0%, #eff6ff 100%);
+  color: #5668ff;
+  font-weight: 700;
+  border-left: 4px solid #5668ff;
+  padding-left: 14px;
+  box-shadow: inset 4px 0 0 #5668ff, 0 2px 8px rgba(86, 104, 255, 0.15);
+  margin: 0 8px;
+  border-radius: 0 8px 8px 0;
+  animation: slideInLeft 0.3s ease-out;
+}
+
+.lesson-sidebar-item.active::before {
+  content: '▶';
+  margin-right: 8px;
+  opacity: 1;
+  font-size: 0.8rem;
+}
+
+.notes-section {
+  padding: 32px;
+  background: white;
+  border-radius: var(--radius-lg);
+  box-shadow: 0 4px 20px rgba(0, 0, 0, 0.1);
+}
+
+.notes-section h2 {
+  margin: 0 0 24px 0;
+  font-size: 1.375rem;
+  font-weight: 700;
+  color: var(--text-primary);
+  letter-spacing: -0.3px;
+}
+
+.note-input-group {
+  display: flex;
+  gap: 10px;
+  margin-bottom: 24px;
+}
+
+.note-input {
+  flex: 1;
+  padding: 12px 14px;
+  border: 2px solid var(--border-color);
+  border-radius: var(--radius-md);
+  font-size: 0.95rem;
+  transition: var(--transition);
+  background-color: #f9fafb;
+  color: var(--text-primary);
+  font-family: inherit;
+  font-weight: 500;
+}
+
+.note-input::placeholder {
+  color: var(--text-tertiary);
+}
+
+.note-input:focus {
+  outline: none;
+  border-color: #5668ff;
+  background-color: white;
+  box-shadow: 0 0 0 4px rgba(86, 104, 255, 0.1), 0 4px 12px rgba(86, 104, 255, 0.2);
+  transform: translateY(-2px);
+}
+
+.add-note-button {
+  padding: 12px 20px;
+  background: linear-gradient(135deg, #5668ff 0%, #8366ff 100%);
+  color: white;
+  border: none;
+  border-radius: var(--radius-md);
+  font-weight: 700;
+  cursor: pointer;
+  transition: var(--transition);
+  white-space: nowrap;
+  font-size: 0.95rem;
+  box-shadow: 0 4px 15px rgba(86, 104, 255, 0.3);
+  position: relative;
+  overflow: hidden;
+  letter-spacing: 0.3px;
+}
+
+.add-note-button::before {
+  content: '✏️';
+  margin-right: 4px;
+  display: inline-block;
+  transition: transform 0.4s ease;
+}
+
+.add-note-button::after {
+  content: '';
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  width: 0;
+  height: 0;
+  border-radius: 50%;
+  background: rgba(255, 255, 255, 0.3);
+  transform: translate(-50%, -50%);
+  transition: width 0.6s, height 0.6s;
+}
+
+.add-note-button:hover {
+  background: linear-gradient(135deg, #3d48cc 0%, #6b4fd6 100%);
+  transform: translateY(-2px);
+  box-shadow: 0 8px 25px rgba(86, 104, 255, 0.4);
+}
+
+.add-note-button:hover::before {
+  transform: rotate(15deg);
+}
+
+.add-note-button:hover::after {
+  width: 300px;
+  height: 300px;
+}
+
+.add-note-button:active {
+  transform: translateY(-1px);
+}
+
+.notes-list {
+  display: flex;
+  flex-direction: column;
+  gap: 14px;
+}
+
+.note-item {
+  display: flex;
+  gap: 14px;
+  padding: 14px;
+  background: linear-gradient(135deg, #dbeafe 0%, #f0f9ff 100%);
+  border-left: 4px solid var(--primary-color);
+  border-radius: var(--radius-md);
+  transition: var(--transition);
+  animation: slideInUp 0.4s ease-out;
+  position: relative;
+  overflow: hidden;
+}
+
+.note-item::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  right: -100%;
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.4), transparent);
+  transition: right 0.6s ease;
+}
+
+.note-item:hover {
+  background: linear-gradient(135deg, #bfdbfe 0%, #dbeafe 100%);
+  box-shadow: 0 8px 16px rgba(0, 102, 255, 0.2);
+  transform: translateX(4px);
+}
+
+.note-item:hover::before {
+  right: 100%;
+}
+
+.note-time {
+  font-weight: 700;
+  color: var(--primary-color);
+  min-width: 60px;
+  font-family: 'JetBrains Mono', 'Courier New', monospace;
+  font-size: 0.85rem;
+}
+
+.note-text {
+  margin: 0;
+  color: var(--text-primary);
+  font-size: 0.95rem;
+  flex: 1;
+  line-height: 1.5;
+}
+
+.no-notes {
+  color: var(--text-tertiary);
+  font-style: italic;
+  text-align: center;
+  padding: 20px;
+  margin: 0;
+}
+
+.loading,
+.error {
+  text-align: center;
+  padding: 60px 40px;
+  color: var(--text-secondary);
+}
+
+.error {
+  color: var(--danger-color);
+  background-color: rgba(239, 68, 68, 0.05);
+  border-radius: var(--radius-lg);
+  border: 1px solid rgba(239, 68, 68, 0.2);
+}
+
+@media (max-width: 1200px) {
+  .player-content {
+    grid-template-columns: 1fr;
+  }
+
+  .lesson-sidebar {
+    max-height: 400px;
+  }
+}
+
+@media (max-width: 768px) {
+  .video-player-page {
+    padding: 12px;
+  }
+
+  .player-content {
+    gap: 12px;
+  }
+
+  .main-player,
+  .lesson-sidebar {
+    border-radius: var(--radius-md);
+  }
+
+  .video-info {
+    padding: 20px;
+  }
+
+  .video-info h1 {
+    font-size: 1.4rem;
+  }
+
+  .notes-section {
+    padding: 20px;
+  }
+
+  .note-input-group {
+    flex-direction: column;
+    gap: 8px;
+  }
+
+  .add-note-button {
+    width: 100%;
+  }
+}
+
+@media (max-width: 480px) {
+  .video-player-page {
+    padding: 8px;
+  }
+
+  .video-info h1 {
+    font-size: 1.2rem;
+  }
+
+  .notes-section h2 {
+    font-size: 1.1rem;
+  }
+
+  .note-input {
+    font-size: 16px;
+  }
+}
